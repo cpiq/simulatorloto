@@ -1,14 +1,16 @@
 import time
-import requests
 from datetime import datetime
+
+import requests
 
 APP_URL = "https://simulatorloto.onrender.com/"
 
-INTERVAL_SECONDS =  5*60
-TIMEOUT_SECONDS = 30
+INTERVAL_SECONDS =  10*60
+TIMEOUT_SECONDS = 45
 
 def log(msg):
-    print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {msg}")
+    now = datetime.now()  # noqa: DTZ005
+    print(f"[{now.strftime('%Y-%m-%d %H:%M:%S %z')}] {msg}")
 
 def ping():
     for attempt in range(1, 3):

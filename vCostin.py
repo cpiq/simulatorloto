@@ -18,6 +18,10 @@ truststore.inject_into_ssl()
 # CONFIG
 # ============================================================
 
+class LotoDataExtractionError(Exception):
+    pass
+
+
 @dataclass
 class LotoConfig:
     archive_urls: tuple = (
@@ -149,7 +153,7 @@ def download_all_loto_data(config: LotoConfig):
             })
 
     if not all_rows:
-        raise Exception(
+        raise Exception(  # noqa: TRY002
             "Nu s-a putut extrage nicio extragere valida. "
             "Cel mai probabil site-ul a schimbat structura HTML."
         )
@@ -310,7 +314,7 @@ class LotoAnalyzer:
             remaining_weights = remaining_weights / remaining_weights.sum()
 
         extra_nums = np.random.choice(remaining_nums, extra, replace=False, p=remaining_weights)
-        ticket_9 = sorted(list(existing.union(extra_nums.tolist())))
+        ticket_9 = sorted(existing.union(extra_nums.tolist()))
         return ticket_9
 
     def report(self):
